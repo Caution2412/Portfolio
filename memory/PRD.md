@@ -45,7 +45,8 @@ Build a premium, highly creative, editorial personal portfolio for ANJALI SINGH 
 ## Content Updates (2026-09-17, later)
 - Hero role line → "Project / Marketing Manager" (settings + seed).
 - Testimonials: only the 8 reviews mentioning Anjali's work alias "Ashley" are visible (review-03/04/05/06/11/13/15/16); other 8 hidden (visible=false, re-enable in admin). Quotes re-excerpted to foreground the alias and reduce AdsRole brand mentions; testimonials_note now explains the Ashley alias publicly. review-12 unlinked from local-services-seo case study.
-- Journey: AdsRole progression expanded to Client Servicing Executive → Project Manager → Head of Project Management (Oct 2023 – Present); earlier roles carry [ADD DATES] placeholders, editable in admin.
+- Journey final (user-confirmed): chronological — AI/ML Intern TCS (Jul–Sep 2022) → Client Servicing Executive (Oct 2023 – Dec 2024) → Project Manager (Dec 2024 – Dec 2025) → Head of Project Management Team (Dec 2025 – Present) → B.Tech → Certifications. CSE/PM descriptions added (editable).
+- Brand redaction: "AdsRole" text blurred inside review screenshots 3, 4, 5 (only visible ones containing it); regenerated from source PNGs with precise blur boxes.
 
 ## Backlog
 - P0: Anjali fills reel titles/descriptions/categories; add LinkedIn/Instagram/resume URLs in Site Settings; review testimonial selection

@@ -303,21 +303,21 @@ TESTIMONIALS = [
 CAREER_ENTRIES = [
     {
         "id": "career-adsrole-cse", "type": "role", "organisation": "AdsRole",
-        "role": "Client Servicing Executive", "dates": "Dec 2025 – Present",
+        "role": "Client Servicing Executive", "dates": "Oct 2023 – Dec 2024",
         "location": "Noida, India", "annotation": "STILL FIGURING THINGS OUT",
-        "description": "",
-        "achievements": [],
-        "skills": [],
-        "visible": True, "order": 1,
-    },
-    {
-        "id": "career-adsrole-pm", "type": "role", "organisation": "AdsRole",
-        "role": "Project Manager", "dates": "[ADD DATES]",
-        "location": "Noida, India", "annotation": "SHIFTING GEARS",
-        "description": "",
+        "description": "First point of contact for clients — handling communication, understanding requirements, and keeping day-to-day account work moving.",
         "achievements": [],
         "skills": [],
         "visible": True, "order": 2,
+    },
+    {
+        "id": "career-adsrole-pm", "type": "role", "organisation": "AdsRole",
+        "role": "Project Manager", "dates": "Dec 2024 – Dec 2025",
+        "location": "Noida, India", "annotation": "SHIFTING GEARS",
+        "description": "Owned timelines and delivery — coordinating teams, managing campaigns end to end, and turning client briefs into shipped work.",
+        "achievements": [],
+        "skills": [],
+        "visible": True, "order": 3,
     },
     {
         "id": "career-adsrole", "type": "role", "organisation": "AdsRole",
@@ -337,7 +337,7 @@ CAREER_ENTRIES = [
             "Mentor project managers and support hiring and team building",
         ],
         "skills": ["Project & Campaign Management", "Client Communication & Retention", "Performance Marketing Strategy", "SEO & Organic Growth", "Social Media & Content Direction", "Team Leadership & Mentoring", "Problem Solving & Execution"],
-        "visible": True, "order": 3,
+        "visible": True, "order": 4,
     },
     {
         "id": "career-tcs", "type": "role", "organisation": "TCS",
@@ -351,7 +351,7 @@ CAREER_ENTRIES = [
             "Gained hands-on exposure to real-world development workflows, teamwork, and delivery standards",
         ],
         "skills": ["Machine Learning Fundamentals", "Structured Problem Solving", "Team Delivery"],
-        "visible": True, "order": 4,
+        "visible": True, "order": 1,
     },
     {
         "id": "career-btech", "type": "education", "organisation": "B.Tech",
