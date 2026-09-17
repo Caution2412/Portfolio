@@ -287,6 +287,19 @@ async def get_settings():
     return doc or {}
 
 
+@api_router.post("/admin/upload")
+async def admin_upload(file: UploadFile = File(...), user=Depends(get_current_user)):
+    ext = Path(file.filename).suffix.lower()
+    if ext not in (".jpg", ".jpeg", ".png", ".webp", ".gif"):
+        raise HTTPException(status_code=400, detail="Only image files are allowed")
+    name = f"{uuid.uuid4().hex}{ext}"
+    content = await file.read()
+    if len(content) > 8 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="File too large (max 8MB)")
+    (UPLOAD_DIR / name).write_bytes(content)
+    return {"url": f"/api/uploads/{name}"}
+
+
 @api_router.get("/admin/{collection}")
 async def admin_list(collection: str, user=Depends(get_current_user)):
     if collection not in COLLECTIONS:
@@ -331,18 +344,6 @@ async def admin_update_settings(payload: dict, user=Depends(get_current_user)):
     await db.site_settings.replace_one({"id": "site_settings"}, payload, upsert=True)
     return payload
 
-
-@api_router.post("/admin/upload")
-async def admin_upload(file: UploadFile = File(...), user=Depends(get_current_user)):
-    ext = Path(file.filename).suffix.lower()
-    if ext not in (".jpg", ".jpeg", ".png", ".webp", ".gif"):
-        raise HTTPException(status_code=400, detail="Only image files are allowed")
-    name = f"{uuid.uuid4().hex}{ext}"
-    content = await file.read()
-    if len(content) > 8 * 1024 * 1024:
-        raise HTTPException(status_code=400, detail="File too large (max 8MB)")
-    (UPLOAD_DIR / name).write_bytes(content)
-    return {"url": f"/api/uploads/{name}"}
 
 # ---------------- contact ----------------
 
