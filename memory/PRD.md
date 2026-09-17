@@ -42,6 +42,11 @@ Build a premium, highly creative, editorial personal portfolio for ANJALI SINGH 
 - Added deployment config: docker-compose.yml, backend/Dockerfile, frontend/Dockerfile, frontend/nginx.conf, .env.example files, DEPLOYMENT.md.
 - Only Emergent-linked piece: contact-form email key (EMERGENT_EMAIL_KEY) — swap to own provider via send_email() in server.py (documented in DEPLOYMENT.md).
 
+## Content Updates (2026-09-17, later)
+- Hero role line → "Project / Marketing Manager" (settings + seed).
+- Testimonials: only the 8 reviews mentioning Anjali's work alias "Ashley" are visible (review-03/04/05/06/11/13/15/16); other 8 hidden (visible=false, re-enable in admin). Quotes re-excerpted to foreground the alias and reduce AdsRole brand mentions; testimonials_note now explains the Ashley alias publicly. review-12 unlinked from local-services-seo case study.
+- Journey: AdsRole progression expanded to Client Servicing Executive → Project Manager → Head of Project Management (Oct 2023 – Present); earlier roles carry [ADD DATES] placeholders, editable in admin.
+
 ## Backlog
 - P0: Anjali fills reel titles/descriptions/categories; add LinkedIn/Instagram/resume URLs in Site Settings; review testimonial selection
 - P1: Thumbnail capture/upload for reels; OG meta + favicon polish; sitemap

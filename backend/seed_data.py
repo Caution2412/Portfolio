@@ -17,7 +17,7 @@ SITE_SETTINGS = {
     "resume_url": "",
     "footer_note": "FROM 'WE SHOULD' TO 'IT'S LIVE.'",
     "contact_headline": "GOT SOMETHING INTERESTING IN MIND? LET'S MAKE IT HAPPEN.",
-    "testimonials_note": "Real client reviews from projects I've worked on at AdsRole — originals pinned, identities anonymised for confidentiality.",
+    "testimonials_note": "Real client reviews from projects I've managed — at work I went by the alias Ashley, so that's the name you'll see in these. Originals pinned, client identities anonymised for confidentiality.",
 }
 
 CASE_STUDIES = [
@@ -121,7 +121,7 @@ CASE_STUDIES = [
             {"url": "/api/uploads/chart_laundry_y2.jpg", "caption": "GA4 — organic channel view, Aug 2024 – Jul 2025"},
             {"url": "/api/uploads/chart_laundry_y1.jpg", "caption": "GA4 — organic channel view, Aug 2023 – Jul 2024"},
         ],
-        "testimonial_ids": ["review-12"],
+        "testimonial_ids": [],
         "learnings": "Compound growth looks quiet month to month. Three years later it's the loudest thing in the report.",
         "attribution_note": "Figures are from the year-on-year organic search growth report (GA4). Growth reflects sustained team SEO delivery across three reporting years.",
         "annotation": "LET THE DATA COOK.",
@@ -282,25 +282,43 @@ CONTENT_ITEMS = [
 ]
 
 TESTIMONIALS = [
-    {"id": "review-01", "quote": "They are doing everything they can to help me sell my products.", "platform": "Clutch", "date": "Mar 6, 2023", "rating": "5.0", "project_label": "SEO Services — Retail", "image": "/api/uploads/review_image1.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 1},
-    {"id": "review-02", "quote": "They were very responsive.", "platform": "Clutch", "date": "Jun 21, 2024", "rating": "5.0", "project_label": "Website Development — Healthcare", "image": "/api/uploads/review_image2.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 2},
-    {"id": "review-03", "quote": "I've been using Adsrole for a couple of years now and find my account manager really hands on. Very happy and I'd recommend.", "platform": "Google Reviews", "date": "", "rating": "5", "project_label": "SEO & Hosting", "image": "/api/uploads/review_image3.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 3},
-    {"id": "review-04", "quote": "Exceptional Performance.", "platform": "Trustpilot", "date": "Feb 24, 2026", "rating": "5", "project_label": "Digital Marketing — E-Commerce", "image": "/api/uploads/review_image4.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 4},
-    {"id": "review-05", "quote": "The AdsRole company's SEO services are very professional and results oriented and their customer service is very good.", "platform": "Online Review", "date": "Aug 30, 2024", "rating": "5", "project_label": "SEO Services — Hospitality", "image": "/api/uploads/review_image5.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 5},
-    {"id": "review-06", "quote": "They are extremely proactive and constantly striving to do better.", "platform": "Trustpilot", "date": "Jun 21, 2025", "rating": "5", "project_label": "SEO & Account Management — Wellness", "image": "/api/uploads/review_image6.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 6},
-    {"id": "review-07", "quote": "Used them for 2 years for SEO and general advice. Very good. Very professional.", "platform": "Google Reviews", "date": "", "rating": "5", "project_label": "SEO — Wellness", "image": "/api/uploads/review_image7.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 7},
-    {"id": "review-08", "quote": "They definitely go the extra mile.", "platform": "Clutch", "date": "May 2, 2024", "rating": "5.0", "project_label": "Web Design, SEO & Content — E-Commerce", "image": "/api/uploads/review_image8.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 8},
-    {"id": "review-09", "quote": "They go above and beyond what I've seen with other companies.", "platform": "Clutch", "date": "May 3, 2024", "rating": "5.0", "project_label": "Content Writing & SEO — E-Commerce", "image": "/api/uploads/review_image9.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 9},
-    {"id": "review-10", "quote": "The website is much more usable, marketable and valuable because the changes they helped us make.", "platform": "Yelp", "date": "Nov 26, 2024", "rating": "5", "project_label": "Website Enhancement & Marketing", "image": "/api/uploads/review_image10.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 10},
-    {"id": "review-11", "quote": "Switching to this SEO company was one of the best decisions I've made for my housekeeping business.", "platform": "Trustpilot", "date": "Jun 11, 2026", "rating": "5", "project_label": "SEO — Home Services", "image": "/api/uploads/review_image11.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 11},
-    {"id": "review-12", "quote": "AdsRole's willingness to address issues is impressive.", "platform": "Clutch", "date": "Feb 17, 2026", "rating": "4.0", "project_label": "SEO, Web Optimization & Social Media — Local Services", "image": "/api/uploads/review_image12.jpg", "related_case": "local-services-seo", "person": "", "role": "", "visible": True, "order": 12},
-    {"id": "review-13", "quote": "She is always positive, gives good guidance towards the next space with Marketing. Keep up the great work!", "platform": "Google Reviews", "date": "", "rating": "5", "project_label": "Social Media Marketing & SEO", "image": "/api/uploads/review_image13.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 13},
-    {"id": "review-14", "quote": "I enjoy working with them because they're honest about what they know and don't know.", "platform": "Clutch", "date": "Feb 17, 2026", "rating": "5.0", "project_label": "Social Media Management — Food & Beverage", "image": "/api/uploads/review_image14.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 14},
-    {"id": "review-15", "quote": "I absolutely love this team.", "platform": "Trustpilot", "date": "Jul 22, 2026", "rating": "5", "project_label": "Digital Marketing — Pet Services", "image": "/api/uploads/review_image15.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 15},
-    {"id": "review-16", "quote": "Her prompt attention and dedication to client satisfaction are truly commendable.", "platform": "Trustpilot", "date": "Jul 25, 2024", "rating": "5", "project_label": "Website Project — Home Services", "image": "/api/uploads/review_image16.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 16},
+    {"id": "review-01", "quote": "They are doing everything they can to help me sell my products.", "platform": "Clutch", "date": "Mar 6, 2023", "rating": "5.0", "project_label": "SEO Services — Retail", "image": "/api/uploads/review_image1.jpg", "related_case": "", "person": "", "role": "", "visible": False, "order": 1},
+    {"id": "review-02", "quote": "They were very responsive.", "platform": "Clutch", "date": "Jun 21, 2024", "rating": "5.0", "project_label": "Website Development — Healthcare", "image": "/api/uploads/review_image2.jpg", "related_case": "", "person": "", "role": "", "visible": False, "order": 2},
+    {"id": "review-03", "quote": "…find my account manager Ashley really hands on. Looks after SEO for my website and sorts hosting too. Very happy and I'd recommend.", "platform": "Google Reviews", "date": "", "rating": "5", "project_label": "SEO & Hosting", "image": "/api/uploads/review_image3.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 3},
+    {"id": "review-04", "quote": "My Account Manager, Ashley, has worked above my expectations… I would also recommend Ashley as your Account Manager.", "platform": "Trustpilot", "date": "Feb 24, 2026", "rating": "5", "project_label": "Digital Marketing — E-Commerce", "image": "/api/uploads/review_image4.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 4},
+    {"id": "review-05", "quote": "I was completely impressed with Ms Ashley's professionalism and good customer service.", "platform": "Online Review", "date": "Aug 30, 2024", "rating": "5", "project_label": "SEO Services — Hospitality", "image": "/api/uploads/review_image5.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 5},
+    {"id": "review-06", "quote": "One of the account managers Ashley is superb at her job, always available to help and thinking of ways to help the client.", "platform": "Trustpilot", "date": "Jun 21, 2025", "rating": "5", "project_label": "SEO & Account Management — Wellness", "image": "/api/uploads/review_image6.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 6},
+    {"id": "review-07", "quote": "Used them for 2 years for SEO and general advice. Very good. Very professional.", "platform": "Google Reviews", "date": "", "rating": "5", "project_label": "SEO — Wellness", "image": "/api/uploads/review_image7.jpg", "related_case": "", "person": "", "role": "", "visible": False, "order": 7},
+    {"id": "review-08", "quote": "They definitely go the extra mile.", "platform": "Clutch", "date": "May 2, 2024", "rating": "5.0", "project_label": "Web Design, SEO & Content — E-Commerce", "image": "/api/uploads/review_image8.jpg", "related_case": "", "person": "", "role": "", "visible": False, "order": 8},
+    {"id": "review-09", "quote": "They go above and beyond what I've seen with other companies.", "platform": "Clutch", "date": "May 3, 2024", "rating": "5.0", "project_label": "Content Writing & SEO — E-Commerce", "image": "/api/uploads/review_image9.jpg", "related_case": "", "person": "", "role": "", "visible": False, "order": 9},
+    {"id": "review-10", "quote": "The website is much more usable, marketable and valuable because the changes they helped us make.", "platform": "Yelp", "date": "Nov 26, 2024", "rating": "5", "project_label": "Website Enhancement & Marketing", "image": "/api/uploads/review_image10.jpg", "related_case": "", "person": "", "role": "", "visible": False, "order": 10},
+    {"id": "review-11", "quote": "Their Ashley wnd her team delivers real results, and I highly recommend their service", "platform": "Trustpilot", "date": "Jun 11, 2026", "rating": "5", "project_label": "SEO — Home Services", "image": "/api/uploads/review_image11.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 11},
+    {"id": "review-12", "quote": "AdsRole's willingness to address issues is impressive.", "platform": "Clutch", "date": "Feb 17, 2026", "rating": "4.0", "project_label": "SEO, Web Optimization & Social Media — Local Services", "image": "/api/uploads/review_image12.jpg", "related_case": "", "person": "", "role": "", "visible": False, "order": 12},
+    {"id": "review-13", "quote": "My direct Account Manager is Agent Ashley… She is always positive, gives good guidance towards the next space with Marketing.", "platform": "Google Reviews", "date": "", "rating": "5", "project_label": "Social Media Marketing & SEO", "image": "/api/uploads/review_image13.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 13},
+    {"id": "review-14", "quote": "I enjoy working with them because they're honest about what they know and don't know.", "platform": "Clutch", "date": "Feb 17, 2026", "rating": "5.0", "project_label": "Social Media Management — Food & Beverage", "image": "/api/uploads/review_image14.jpg", "related_case": "", "person": "", "role": "", "visible": False, "order": 14},
+    {"id": "review-15", "quote": "Ashley has been wonderful and sweet and I am noticing some growth in my business.", "platform": "Trustpilot", "date": "Jul 22, 2026", "rating": "5", "project_label": "Digital Marketing — Pet Services", "image": "/api/uploads/review_image15.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 15},
+    {"id": "review-16", "quote": "I had the pleasure of working with Ashley. Her prompt attention and dedication to client satisfaction are truly commendable.", "platform": "Trustpilot", "date": "Jul 25, 2024", "rating": "5", "project_label": "Website Project — Home Services", "image": "/api/uploads/review_image16.jpg", "related_case": "", "person": "", "role": "", "visible": True, "order": 16},
 ]
 
 CAREER_ENTRIES = [
+    {
+        "id": "career-adsrole-cse", "type": "role", "organisation": "AdsRole",
+        "role": "Client Servicing Executive", "dates": "[ADD DATES]",
+        "location": "Noida, India", "annotation": "STILL FIGURING THINGS OUT",
+        "description": "",
+        "achievements": [],
+        "skills": [],
+        "visible": True, "order": 1,
+    },
+    {
+        "id": "career-adsrole-pm", "type": "role", "organisation": "AdsRole",
+        "role": "Project Manager", "dates": "[ADD DATES]",
+        "location": "Noida, India", "annotation": "SHIFTING GEARS",
+        "description": "",
+        "achievements": [],
+        "skills": [],
+        "visible": True, "order": 2,
+    },
     {
         "id": "career-adsrole", "type": "role", "organisation": "AdsRole",
         "role": "Head of Project Management", "dates": "Oct 2023 – Present",
@@ -319,7 +337,7 @@ CAREER_ENTRIES = [
             "Mentor project managers and support hiring and team building",
         ],
         "skills": ["Project & Campaign Management", "Client Communication & Retention", "Performance Marketing Strategy", "SEO & Organic Growth", "Social Media & Content Direction", "Team Leadership & Mentoring", "Problem Solving & Execution"],
-        "visible": True, "order": 1,
+        "visible": True, "order": 3,
     },
     {
         "id": "career-tcs", "type": "role", "organisation": "TCS",
@@ -333,7 +351,7 @@ CAREER_ENTRIES = [
             "Gained hands-on exposure to real-world development workflows, teamwork, and delivery standards",
         ],
         "skills": ["Machine Learning Fundamentals", "Structured Problem Solving", "Team Delivery"],
-        "visible": True, "order": 2,
+        "visible": True, "order": 4,
     },
     {
         "id": "career-btech", "type": "education", "organisation": "B.Tech",
@@ -342,7 +360,7 @@ CAREER_ENTRIES = [
         "description": "An engineering degree with a business core — which explains a lot about how I ended up here.",
         "achievements": [],
         "skills": [],
-        "visible": True, "order": 3,
+        "visible": True, "order": 5,
     },
     {
         "id": "career-certs", "type": "certification", "organisation": "Certifications",
@@ -351,7 +369,7 @@ CAREER_ENTRIES = [
         "description": "",
         "achievements": [],
         "skills": [],
-        "visible": True, "order": 4,
+        "visible": True, "order": 6,
     },
 ]
 
