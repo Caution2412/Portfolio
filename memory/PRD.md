@@ -1,0 +1,43 @@
+# PRD — Anjali Singh Editorial Portfolio
+
+## Original Problem Statement
+Build a premium, highly creative, editorial personal portfolio for ANJALI SINGH (Head of Project Management — AdsRole): creative studio × editorial magazine × scrapbook × marketing case-study archive × personal work journal. Central idea: "THE WORK IS THE PROOF. THE DATA IS THE EVIDENCE. THE DESIGN IS THE PERSONALITY. THE STORY CONNECTS EVERYTHING." Strict rules: exact coral/aqua palette (#F29191, #F7ADAD, #B1E5E6, #CCFBFA), no fabricated content, client confidentiality enforced, exact campaign figures preserved, source documents treated as both information and visual assets, admin-editable CMS.
+
+## Architecture
+- Frontend: React (CRA + craco), Tailwind, framer-motion (scroll reveals, masked hero lines, counters), Lenis smooth scroll, sonner toasts, shadcn Dialog (testimonial lightbox)
+- Backend: FastAPI + Motor (MongoDB), JWT cookie auth (bcrypt, access+refresh, login lockout), generic CMS CRUD per collection, image upload endpoint, contact endpoint with rate limit
+- Email: Emergent-managed Resend proxy (X-Email-Key) → owner inbox on contact submit
+- Content collections: site_settings, case_studies, content_items, testimonials, career_entries, about_cards, contact_messages
+- Images served from /app/backend/uploads via /api/uploads (anonymised testimonial screenshots, GA4 charts, portrait)
+
+## User Personas
+- Recruiter / potential client: wants proof of work, data, and a way to reach Anjali fast
+- Anjali (admin): edits all site content without touching code
+
+## Core Requirements (static)
+- Scrapbook/editorial "working wall" art direction, exact palette, oversized display type, curated personal voice
+- Confidential case studies: industry/type/role/outcomes only; anonymised visuals
+- Exact figures preserved (Mongibello, Lola's Laundry, AdsRole context cases)
+- 12 Instagram reels with editable metadata
+- Testimonials as authentic anonymised screenshot evidence
+- JWT admin CMS, contact form → DB + email
+- Responsive, accessible, reduced-motion support
+
+## Implemented (2026-09-17)
+- Home: kinetic hero (masked line reveal, taped portrait, floating annotations, parallax), positioning, selected work (3 editorial case cards), THE RECEIPTS (animated counters), How I Work (7 steps), Capabilities + tools, Content preview, About preview, Testimonials preview, Final CTA, 2 slow marquees
+- Work archive + 5 confidential case-study pages (numbered chapters 01–09, metrics grids, GA4/Shopify evidence images, matched testimonial, next-case navigation, attribution notes)
+- Content gallery (12 reels, featured hierarchy, external Instagram links, editable placeholders)
+- About (6 scrapbook cards), Journey (timeline: AdsRole, TCS, B.Tech CGPA 9.38, certifications), Testimonials (16 anonymised original screenshots + lightbox), Contact (form → DB + email to owner)
+- Admin CMS at /admin: JWT login, editors for all collections, image upload, messages inbox, site settings
+- Confidentiality: client names blurred in all 16 review screenshots; portrait cropped from resume; no client names/URLs shown publicly
+
+## Decisions & Caveats
+- Testimonial screenshots name "Ashley" (AdsRole account manager) in some review bodies — kept verbatim for authenticity; each is toggleable in admin
+- Shopify screenshot used as-is per user approval; GA4 landing-page table with client URLs was excluded
+- Phone number kept private (per recommended choice); LinkedIn/Instagram/resume links hidden until added in Site Settings
+- Reel titles/descriptions are editable placeholders ([ADD ...]) — no invented content
+
+## Backlog
+- P0: Anjali fills reel titles/descriptions/categories; add LinkedIn/Instagram/resume URLs in Site Settings; review testimonial selection
+- P1: Thumbnail capture/upload for reels; OG meta + favicon polish; sitemap
+- P2: Blog/journal section; case-study PDF export; analytics events

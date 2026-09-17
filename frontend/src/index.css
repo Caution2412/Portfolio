@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Caveat:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 36 29% 97%;
+        --foreground: 0 0% 10%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 10%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 10%;
+        --primary: 0 82% 76%;
+        --primary-foreground: 0 0% 10%;
+        --secondary: 180 49% 80%;
+        --secondary-foreground: 0 0% 10%;
+        --muted: 36 18% 92%;
+        --muted-foreground: 0 0% 38%;
+        --accent: 180 49% 80%;
+        --accent-foreground: 0 0% 10%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 85%;
+        --input: 0 0% 85%;
+        --ring: 0 82% 76%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    body {
+        @apply bg-paper text-ink font-body;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection {
+        background: #F29191;
+        color: #1A1A1A;
+    }
+    :focus-visible {
+        outline: 3px solid #F29191;
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
+
+/* grain overlay */
+.grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 1;
+}
+
+/* diagonal hatch texture */
+.hatch {
+    background-image: repeating-linear-gradient(-45deg, rgba(26,26,26,0.10) 0 2px, transparent 2px 12px);
+}
+.hatch-aqua {
+    background-image: repeating-linear-gradient(-45deg, rgba(177,229,230,0.9) 0 10px, transparent 10px 22px);
+}
+
+/* highlighter marker effect */
+.marker {
+    background-image: linear-gradient(100deg, transparent 2%, #F7ADAD 4%, #F7ADAD 96%, transparent 98%);
+    background-repeat: no-repeat;
+    background-size: 100% 46%;
+    background-position: 0 78%;
+    padding: 0 0.1em;
+}
+.marker-aqua {
+    background-image: linear-gradient(100deg, transparent 2%, #B1E5E6 4%, #B1E5E6 96%, transparent 98%);
+    background-repeat: no-repeat;
+    background-size: 100% 46%;
+    background-position: 0 78%;
+    padding: 0 0.1em;
+}
+
+/* editorial outlined display text */
+.text-stroke {
+    -webkit-text-stroke: 2px #1A1A1A;
+    color: transparent;
+}
+.text-stroke-paper {
+    -webkit-text-stroke: 2px rgba(250,248,245,0.85);
+    color: transparent;
+}
+
+/* paper card */
+.card-paper {
+    background: #FFFFFF;
+    border: 1px solid rgba(26,26,26,0.10);
+    box-shadow: 4px 6px 20px rgba(26,26,26,0.08), 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* dashed editorial frame */
+.dashed-frame {
+    border: 2px dashed rgba(26,26,26,0.28);
+}
+
+/* underline scribble link */
+.link-scribble {
+    background-image: linear-gradient(#F29191, #F29191);
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.3s ease, color 0.3s ease;
+}
+.link-scribble:hover {
+    background-size: 100% 100%;
+}
+
+/* marquee */
+.marquee-mask {
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+
+/* image treatment */
+.img-clipped {
+    clip-path: inset(0 round 18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .animate-marquee, .animate-floaty { animation: none !important; }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
