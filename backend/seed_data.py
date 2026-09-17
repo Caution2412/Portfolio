@@ -303,7 +303,7 @@ TESTIMONIALS = [
 CAREER_ENTRIES = [
     {
         "id": "career-adsrole-cse", "type": "role", "organisation": "AdsRole",
-        "role": "Client Servicing Executive", "dates": "Dec 2025",
+        "role": "Client Servicing Executive", "dates": "Dec 2025 – Present",
         "location": "Noida, India", "annotation": "STILL FIGURING THINGS OUT",
         "description": "",
         "achievements": [],
