@@ -18,6 +18,7 @@ import jwt
 import httpx
 from bson import ObjectId
 from fastapi import FastAPI, APIRouter, Request, Response, HTTPException, Depends, UploadFile, File
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, EmailStr
 from starlette.middleware.cors import CORSMiddleware
@@ -408,6 +409,17 @@ async def mark_read(msg_id: str, user=Depends(get_current_user)):
 @api_router.get("/")
 async def root():
     return {"message": "Anjali Singh Portfolio API"}
+
+
+@api_router.get("/export/{token}")
+async def download_export(token: str):
+    expected = os.environ.get("EXPORT_TOKEN", "")
+    if not expected or token != expected:
+        raise HTTPException(status_code=404, detail="Not found")
+    zip_path = Path("/app/anjali-singh-portfolio-full-source.zip")
+    if not zip_path.exists():
+        raise HTTPException(status_code=404, detail="Export file not found")
+    return FileResponse(zip_path, filename="anjali-singh-portfolio-full-source.zip", media_type="application/zip")
 
 
 app.include_router(api_router)
