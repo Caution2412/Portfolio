@@ -321,7 +321,7 @@ CAREER_ENTRIES = [
     },
     {
         "id": "career-adsrole", "type": "role", "organisation": "AdsRole",
-        "role": "Head of Project Management Team", "dates": "Oct 2023 – Present",
+        "role": "Head of Project Management Team", "dates": "Dec 2025 – Present",
         "location": "Noida, India", "annotation": "MORE MOVING PARTS",
         "description": "Leading project management across marketing campaigns — SEO, paid media, social — with direct client ownership from brief to reporting.",
         "achievements": [
