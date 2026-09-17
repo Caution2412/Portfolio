@@ -30,7 +30,7 @@ export default function Hero() {
             className="font-mono text-xs sm:text-sm uppercase tracking-[0.3em] text-ink/60"
             data-testid="hero-role-line"
           >
-            {s.role || "Head of Project Management"} · {s.location || ""}
+            {s.role || "Project / Marketing Manager"} · {s.location || ""}
           </motion.p>
 
           <h1 className="mt-6 font-display font-black leading-[0.92] tracking-tight text-[clamp(4.2rem,13vw,11rem)]" data-testid="hero-heading">

@@ -5,7 +5,7 @@ Nothing here is invented; editable placeholders use [ADD ...] convention."""
 SITE_SETTINGS = {
     "id": "site_settings",
     "name": "ANJALI SINGH",
-    "role": "Head of Project Management — AdsRole",
+    "role": "Project / Marketing Manager",
     "location": "Noida, India",
     "hero_line": "I TURN IDEAS INTO WORK THAT MOVES.",
     "hero_sub": "Project management. Marketing strategy. Content. Campaigns. Clients. Execution.",
