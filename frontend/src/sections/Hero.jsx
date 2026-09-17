@@ -130,7 +130,7 @@ export default function Hero() {
             className="absolute -right-1 sm:-right-4 bottom-24 rotate-3 rounded-lg bg-blush px-4 py-2 shadow-paper"
             data-testid="hero-note-spreadsheet"
           >
-            <Annotation>yes, there was a spreadsheet.</Annotation>
+            <Annotation color="#1A1A1A">yes, there was a spreadsheet.</Annotation>
           </motion.div>
 
           <motion.div

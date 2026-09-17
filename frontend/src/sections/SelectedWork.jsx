@@ -31,9 +31,6 @@ function WorkCard({ cs, flip, index }) {
                   <span className="font-mono text-xs uppercase tracking-[0.25em] text-ink/50">Evidence filed internally</span>
                 </div>
               )}
-              <span className="absolute left-4 top-4 rounded-full bg-ink px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-paper">
-                Confidential
-              </span>
             </div>
             <div className="relative p-7 sm:p-10">
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-coral">{String(index + 1).padStart(2, "0")} — Case File</p>

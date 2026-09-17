@@ -64,9 +64,6 @@ export default function CaseStudy() {
         <header className="mt-10">
           <Reveal>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-ink px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-paper" data-testid="case-study-confidential-badge">
-                {cs.confidentiality === "public" ? "Public" : "Confidential case study"}
-              </span>
               <span className="dashed-frame rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em]">{cs.year}</span>
               {cs.annotation && <Annotation className="rotate-1">{cs.annotation}</Annotation>}
             </div>

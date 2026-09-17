@@ -16,8 +16,7 @@ export default function Work() {
         </Reveal>
         <Reveal delay={0.15}>
           <p className="mt-6 max-w-2xl text-base sm:text-lg text-ink/70 leading-relaxed">
-            Every project here is confidential by default — no client names, no logos, no URLs.
-            What you get instead: the industry, the brief, my actual role, and the numbers we can stand behind.
+            No client names, logos or URLs anywhere on this site — what you get instead is the industry, the brief, my actual role, and the numbers we can stand behind.
           </p>
         </Reveal>
         <Reveal delay={0.25}>

@@ -17,14 +17,14 @@ SITE_SETTINGS = {
     "resume_url": "",
     "footer_note": "FROM 'WE SHOULD' TO 'IT'S LIVE.'",
     "contact_headline": "GOT SOMETHING INTERESTING IN MIND? LET'S MAKE IT HAPPEN.",
-    "testimonials_note": "Real client reviews from projects I've managed — at work I went by the alias Ashley, so that's the name you'll see in these. Originals pinned, client identities anonymised for confidentiality.",
+    "testimonials_note": "Real client reviews from projects I've managed — at work I went by the alias Ashley, so that's the name you'll see in these. Originals pinned, client identities anonymised for privacy.",
 }
 
 CASE_STUDIES = [
     {
         "id": "ecommerce-seo-campaign",
         "slug": "ecommerce-seo-campaign",
-        "title": "CONFIDENTIAL — E-COMMERCE CAMPAIGN",
+        "title": "E-COMMERCE CAMPAIGN",
         "industry": "E-Commerce / Food & Beverage",
         "project_type": "SEO & Organic Growth Campaign",
         "year": "2025 – 2026",
@@ -80,7 +80,7 @@ CASE_STUDIES = [
     {
         "id": "local-services-seo",
         "slug": "local-services-seo",
-        "title": "CONFIDENTIAL — LOCAL SERVICES SEO",
+        "title": "LOCAL SERVICES SEO",
         "industry": "Laundry & Dry-Cleaning / Local Services",
         "project_type": "SEO — Year-on-Year Organic Growth",
         "year": "2023 – 2026",
@@ -129,7 +129,7 @@ CASE_STUDIES = [
     {
         "id": "healthcare-seo",
         "slug": "healthcare-seo",
-        "title": "CONFIDENTIAL — HEALTHCARE MARKETING CAMPAIGN",
+        "title": "HEALTHCARE MARKETING CAMPAIGN",
         "industry": "Healthcare / Biologics",
         "project_type": "SEO, AI SEO, AEO, GEO & Content Marketing",
         "year": "2026",
@@ -174,7 +174,7 @@ CASE_STUDIES = [
     {
         "id": "first-aid-cpr-seo",
         "slug": "first-aid-cpr-seo",
-        "title": "CONFIDENTIAL — TRAINING BUSINESS SEO",
+        "title": "TRAINING BUSINESS SEO",
         "industry": "First Aid & CPR Training",
         "project_type": "SEO, Technical SEO & Content Optimization",
         "year": "2025 – 2026",
@@ -219,7 +219,7 @@ CASE_STUDIES = [
     {
         "id": "ecommerce-merchandise-seo",
         "slug": "ecommerce-merchandise-seo",
-        "title": "CONFIDENTIAL — E-COMMERCE SEO PROJECT",
+        "title": "E-COMMERCE SEO PROJECT",
         "industry": "E-Commerce / Merchandise",
         "project_type": "SEO & Content Strategy",
         "year": "2026",
