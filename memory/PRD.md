@@ -37,6 +37,11 @@ Build a premium, highly creative, editorial personal portfolio for ANJALI SINGH 
 - Phone number kept private (per recommended choice); LinkedIn/Instagram/resume links hidden until added in Site Settings
 - Reel titles/descriptions are editable placeholders ([ADD ...]) — no invented content
 
+## Export & Ownership (2026-09-17)
+- Full source export packaged at /app/anjali-singh-portfolio-full-source.zip (198 files, 14MB): frontend, backend, uploads, source material, memory, tests, both .env files, Dockerfiles, nginx.conf, docker-compose.yml, DEPLOYMENT.md. Excluded only: node_modules, __pycache__ (reinstallable).
+- Added deployment config: docker-compose.yml, backend/Dockerfile, frontend/Dockerfile, frontend/nginx.conf, .env.example files, DEPLOYMENT.md.
+- Only Emergent-linked piece: contact-form email key (EMERGENT_EMAIL_KEY) — swap to own provider via send_email() in server.py (documented in DEPLOYMENT.md).
+
 ## Backlog
 - P0: Anjali fills reel titles/descriptions/categories; add LinkedIn/Instagram/resume URLs in Site Settings; review testimonial selection
 - P1: Thumbnail capture/upload for reels; OG meta + favicon polish; sitemap
