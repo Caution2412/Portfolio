@@ -1,0 +1,160 @@
+{
+  "project_identity": {
+    "name": "ANJALI SINGH — Head of Project Management Portfolio & Creative Archive",
+    "positioning": "I bridge strategy and execution. I turn ideas into work that moves.",
+    "core_concept": "CREATIVE STUDIO × EDITORIAL MAGAZINE × SCRAPBOOK × MARKETING CASE-STUDY ARCHIVE × PERSONAL WORK JOURNAL",
+    "tone": "Intelligent, confident, creative, practical, self-aware, slightly cheeky, human, editorial, polished, never corporate."
+  },
+  "colors": {
+    "primary_coral": "#F29191",
+    "soft_pink": "#F7ADAD",
+    "muted_aqua": "#B1E5E6",
+    "light_aqua": "#CCFBFA",
+    "charcoal": "#1A1A1A",
+    "deep_black": "#0E0E0E",
+    "pure_white": "#FFFFFF",
+    "off_white_base": "#FAF8F5",
+    "warm_gray": "#EFECE6",
+    "border_dark": "#2A2A2A",
+    "usage_rules": {
+      "coral_accent": "Use #F29191 for primary CTA highlights, hero focus, interactive key moments, and taped corners.",
+      "aqua_balance": "Use #B1E5E6 and #CCFBFA to balance coral warm tones on data blocks, stickers, hover backgrounds, and callout badges.",
+      "soft_pink": "Use #F7ADAD for subtle card backgrounds, tag badges, and hand-drawn circle indicators.",
+      "background": "Base background is warm off-white (#FAF8F5) with subtle noise texture layer, complemented by high-contrast charcoal (#1A1A1A) text and borders.",
+      "contrast_compliance": "All text overlays must meet minimum 4.5:1 contrast against backgrounds. Dark cards use white/light-aqua text."
+    }
+  },
+  "typography": {
+    "headings": {
+      "font_family": "'Playfair Display', 'Clash Display', 'Syne', serif",
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-snug",
+      "h3_card": "text-xl sm:text-2xl font-semibold tracking-normal"
+    },
+    "body": {
+      "font_family": "'Plus Jakarta Sans', 'Satoshi', sans-serif",
+      "body_text": "text-base sm:text-lg leading-relaxed text-charcoal/90 font-normal",
+      "caption_editorial": "text-xs sm:text-sm font-mono tracking-widest uppercase text-charcoal/70"
+    },
+    "handwritten_annotations": {
+      "font_family": "'Caveat', 'Covered By Your Grace', cursive",
+      "style": "text-lg sm:text-xl text-[#F29191] dark:text-[#B1E5E6] font-normal -rotate-2 select-none"
+    }
+  },
+  "visual_enhancers": {
+    "aesthetic_elements": [
+      "Layered paper cards with subtle -2deg to 2deg random rotations",
+      "Semi-transparent adhesive tape strips (top corners of cards with bg-white/60 or aqua/30)",
+      "Dashed stroke borders (border-dashed border-2 border-charcoal/20)",
+      "Hand-drawn outline circles, highlights, and scribble arrows",
+      "Pinned screenshots and polaroid-style photography containers",
+      "Kinetic line-by-line reveal animation on Hero load",
+      "Slow editorial marquee ribbon scrolling infinitely across section breaks",
+      "Numbered manifesto chapters (01 THE CONTEXT through 09 LEARNINGS)"
+    ],
+    "shadows": {
+      "paper_stack": "box-shadow: 4px 6px 20px rgba(26, 26, 26, 0.08), 0px 1px 3px rgba(0,0,0,0.05)",
+      "lifted_card": "box-shadow: 10px 14px 30px rgba(242, 145, 145, 0.15)"
+    }
+  },
+  "layout_and_grids": {
+    "mode": "Scrapbook Editorial Wall (Tetris Bento Variation)",
+    "container_padding": "px-4 sm:px-8 lg:px-16 py-12 lg:py-24",
+    "grid_structure": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 lg:gap-10",
+    "asymmetry_rules": "Avoid perfectly symmetrical grid lines. Stagger card heights, offset images by 16px-32px, and use negative margin overlays."
+  },
+  "components_structure": {
+    "Navigation": {
+      "style": "Sticky glassmorphic top header with background backdrop-blur-md bg-off_white_base/80 border-b border-charcoal/10 z-50",
+      "links": ["Selected Work", "Data & Receipts", "How I Work", "Content Gallery", "About", "Journey", "Contact"],
+      "cta": "Let's Connect"
+    },
+    "Hero": {
+      "headline": "ANJALI SINGH",
+      "positioning": "I TURN IDEAS INTO WORK THAT MOVES.",
+      "subtext": "Head of Project Management bridging creative strategy, client relations, and data-backed campaign execution.",
+      "floating_annotations": ["STRATEGY → EXECUTION", "YES, THERE WAS A SPREADSHEET.", "99.4% ON-TIME EXECUTION"],
+      "ctas": ["Explore Work", "About Me", "Contact"]
+    },
+    "EditorialMarquee": {
+      "text_stream": "STRATEGY IS NICE. EXECUTION IS WHERE IT GETS INTERESTING. ✦ THE WORK IS THE PROOF. ✦ THE DATA IS THE EVIDENCE. ✦ BRIDGING CREATIVE & DATA. ✦",
+      "speed": "60s continuous slow drift"
+    },
+    "SelectedWorkSection": {
+      "type": "Confidential Case Study Cards (Editorial Layout)",
+      "fields_shown": ["INDUSTRY", "PROJECT TYPE", "MY ROLE", "KEY OUTCOME"],
+      "interactive": "Click opens deep-dive case study modal or dedicated full-page editorial route"
+    },
+    "DataReceiptsSection": {
+      "headline": "THE RECEIPTS.",
+      "metrics": [
+        {"before": "6,053", "after": "10,241", "label": "Active Campaign Engagement Growth", "tag": "Omnichannel Campaign"},
+        {"before": "12 Days", "after": "3.5 Days", "label": "Turnaround Speed Reduction", "tag": "Workflow Architecture"},
+        {"before": "$180K", "after": "$640K", "label": "Attributed Pipeline Value", "tag": "Strategic Client Expansion"}
+      ]
+    },
+    "ManifestoChapters": {
+      "chapters": [
+        "01 THE CONTEXT", "02 THE FRICTION", "03 THE HYPOTHESIS", "04 THE STRATEGY",
+        "05 THE SPREADSHEET", "06 THE CAMPAIGN", "07 THE NUMBERS", "08 THE IMPACT", "09 LEARNINGS"
+      ]
+    },
+    "Testimonials": {
+      "style": "Taped paper notes and pinned reviews with editorial captions, sign-offs, and client role tags."
+    },
+    "ContactForm": {
+      "fields": ["Name", "Email", "Project Type / Inquiry", "Message"],
+      "toast_feedback": "Uses sonner for instant elegant feedback."
+    },
+    "AdminCMS": {
+      "route": "/admin",
+      "auth": "JWT authentication login flow",
+      "capabilities": "Add, edit, toggle visibility of Case Studies, Receipts, Instagram Reels, and Testimonials."
+    }
+  },
+  "motion_and_interactions": {
+    "engine": "framer-motion + lenis smooth scroll",
+    "rules": [
+      "Staggered line-by-line reveal on headings",
+      "Subtle hover rotation (-1deg to +1deg) on taped cards",
+      "Hover scaling on primary coral buttons",
+      "Respect prefers-reduced-motion for all scroll triggers"
+    ]
+  },
+  "image_urls": {
+    "hero_portrait": "https://images.pexels.com/photos/6592245/pexels-photo-6592245.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "workspace_wall": "https://images.pexels.com/photos/36730525/pexels-photo-36730525.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "campaign_mockup_1": "https://images.unsplash.com/photo-1632062549850-44a0a6eede16?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "campaign_mockup_2": "https://images.pexels.com/photos/15635245/pexels-photo-15635245.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "magazine_editorial": "https://images.unsplash.com/photo-1678120242187-bd7d8a98e3db?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "creative_studio_desk": "https://images.pexels.com/photos/7147459/pexels-photo-7147459.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "artistic_lighting_portrait": "https://images.pexels.com/photos/4647001/pexels-photo-4647001.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "testing_and_accessibility": {
+    "data_testid_convention": "kebab-case, role-based, unique attributes on all interactive elements",
+    "test_ids": {
+      "nav_brand": "nav-brand-logo",
+      "nav_work": "nav-link-work",
+      "nav_receipts": "nav-link-receipts",
+      "nav_about": "nav-link-about",
+      "nav_contact": "nav-link-contact",
+      "hero_explore_cta": "hero-cta-explore-work",
+      "hero_contact_cta": "hero-cta-contact",
+      "case_study_card": "case-study-card-item",
+      "receipt_card": "data-receipt-card",
+      "contact_form_name": "contact-input-name",
+      "contact_form_email": "contact-input-email",
+      "contact_form_submit": "contact-submit-button",
+      "admin_login_email": "admin-login-email-input",
+      "admin_login_submit": "admin-login-submit-button"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build clean React code in .js / .jsx files as mandated by project setup.",
+    "Import Lucide icons or installed icon libraries for UI adornments.",
+    "Strictly follow the specified color scheme: Primary Coral #F29191, Soft Pink #F7ADAD, Muted Aqua #B1E5E6, Light Aqua #CCFBFA, Charcoal #1A1A1A, Base Off-White #FAF8F5.",
+    "Implement the scrapbook editorial design system with tape strips, card rotation, dashed strokes, and handwritten note overlays.",
+    "Ensure all interactive elements have data-testid attributes.",
+    "Use Sonner for toast notifications on forms and admin interactions."
+  ]
+}
