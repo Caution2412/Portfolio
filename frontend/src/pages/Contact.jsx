@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import useSEO from "../hooks/useSEO";
 import { toast } from "sonner";
 import { Send } from "lucide-react";
 import { api, formatApiErrorDetail } from "../lib/api";
@@ -9,6 +10,11 @@ import { useSettings } from "../hooks/useContent";
 const PROJECT_TYPES = ["", "Project management", "Marketing strategy", "SEO / Organic growth", "Content & campaigns", "Something else"];
 
 export default function Contact() {
+  useSEO({
+    title: "Contact — Anjali Singh",
+    description: "Got something interesting in mind? Start a project with Anjali Singh — project management, marketing strategy, SEO and campaign execution.",
+    path: "/contact",
+  });
   const s = useSettings();
   const [form, setForm] = useState({ name: "", email: "", project_type: "", message: "" });
   const [sending, setSending] = useState(false);

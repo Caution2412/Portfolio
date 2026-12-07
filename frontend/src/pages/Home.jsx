@@ -1,4 +1,5 @@
 import React from "react";
+import useSEO from "../hooks/useSEO";
 import Hero from "../sections/Hero";
 import Position from "../sections/Position";
 import SelectedWork from "../sections/SelectedWork";
@@ -12,6 +13,11 @@ import FinalCTA from "../sections/FinalCTA";
 import Marquee from "../components/Marquee";
 
 export default function Home() {
+  useSEO({
+    title: "Anjali Singh — Project & Marketing Manager Portfolio",
+    description: "Anjali Singh turns ideas into work that moves: project management, marketing strategy, campaigns and SEO case studies backed by real before-and-after data.",
+    path: "/",
+  });
   return (
     <main data-testid="home-page">
       <Hero />

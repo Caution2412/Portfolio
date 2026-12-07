@@ -1,4 +1,5 @@
 import React from "react";
+import useSEO from "../hooks/useSEO";
 import { Reveal } from "../components/Reveal";
 import { Annotation } from "../components/decor";
 import { ReelCard } from "../sections/ContentPreview";
@@ -6,6 +7,11 @@ import { useCollection } from "../hooks/useContent";
 import FinalCTA from "../sections/FinalCTA";
 
 export default function Content() {
+  useSEO({
+    title: "Content & Creative Work — Anjali Singh",
+    description: "Instagram reels and creative content by Anjali Singh — where marketing strategy becomes something people can actually see and scroll.",
+    path: "/content",
+  });
   const { data, loading } = useCollection("content-items");
   const featured = data.filter((d) => d.featured);
   const rest = data.filter((d) => !d.featured);

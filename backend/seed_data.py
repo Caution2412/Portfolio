@@ -16,6 +16,7 @@ SITE_SETTINGS = {
     "instagram": "",
     "resume_url": "",
     "footer_note": "FROM 'WE SHOULD' TO 'IT'S LIVE.'",
+    "site_url": "https://strategy-execution-10.emergent.host",
     "contact_headline": "GOT SOMETHING INTERESTING IN MIND? LET'S MAKE IT HAPPEN.",
     "testimonials_note": "Real client reviews from projects I've managed — at work I went by the alias Ashley, so that's the name you'll see in these. Originals pinned, client identities anonymised for privacy.",
 }

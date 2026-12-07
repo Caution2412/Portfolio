@@ -1,0 +1,20 @@
+# Anjali Singh — Portfolio
+
+> Editorial portfolio of Anjali Singh, a project and marketing manager based in Noida, India. The site covers marketing strategy, project management, campaign execution, and SEO case studies with verified before-and-after metrics, plus creative content work, client testimonials, and a career timeline from AI/ML intern to Head of Project Management Team.
+
+## Pages
+- / — Home: positioning, selected work, results data, capabilities
+- /work — Case study archive (client identities protected)
+- /work/ecommerce-seo-campaign — E-commerce SEO campaign case study
+- /work/local-services-seo — Local services SEO case study
+- /work/healthcare-seo — Healthcare marketing campaign case study
+- /work/first-aid-cpr-seo — Training business SEO case study
+- /work/ecommerce-merchandise-seo — E-commerce SEO project case study
+- /content — Instagram reels and creative work
+- /about — Working philosophy and approach
+- /journey — Career and education timeline
+- /testimonials — Client reviews with anonymised original screenshots
+- /contact — Contact form and email
+
+## Contact
+- Email: anjalisingh0528@gmail.com

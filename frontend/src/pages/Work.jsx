@@ -1,10 +1,16 @@
 import React from "react";
+import useSEO from "../hooks/useSEO";
 import { Reveal } from "../components/Reveal";
 import { Annotation } from "../components/decor";
 import SelectedWork from "../sections/SelectedWork";
 import FinalCTA from "../sections/FinalCTA";
 
 export default function Work() {
+  useSEO({
+    title: "Work & Case Studies — Anjali Singh",
+    description: "Marketing and SEO case studies from Anjali Singh's portfolio: verified before-and-after metrics, keyword rankings and campaign results, client identities protected.",
+    path: "/work",
+  });
   return (
     <main className="pt-24" data-testid="work-page">
       <header className="relative mx-auto max-w-7xl px-4 sm:px-8 pt-12 lg:pt-20 pb-4">

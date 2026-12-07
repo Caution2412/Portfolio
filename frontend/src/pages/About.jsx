@@ -1,4 +1,5 @@
 import React from "react";
+import useSEO from "../hooks/useSEO";
 import { Reveal } from "../components/Reveal";
 import { Annotation, Tape } from "../components/decor";
 import { AboutCard } from "../sections/AboutPreview";
@@ -7,6 +8,11 @@ import FinalCTA from "../sections/FinalCTA";
 import Marquee from "../components/Marquee";
 
 export default function About() {
+  useSEO({
+    title: "About — Anjali Singh",
+    description: "How Anjali Singh thinks and works: strategy with a plan attached, marketing that shows its work, and project management without losing the human part.",
+    path: "/about",
+  });
   const { data: cards, loading } = useCollection("about-cards");
   const s = useSettings();
 

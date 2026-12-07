@@ -1,4 +1,5 @@
 import React from "react";
+import useSEO from "../hooks/useSEO";
 import { Reveal } from "../components/Reveal";
 import { Annotation, Tape } from "../components/decor";
 import { useCollection } from "../hooks/useContent";
@@ -38,6 +39,11 @@ function Entry({ e, index }) {
 }
 
 export default function Journey() {
+  useSEO({
+    title: "Career Journey — Anjali Singh",
+    description: "From AI/ML intern at TCS to Client Servicing Executive, Project Manager and Head of Project Management Team at AdsRole — Anjali Singh's career timeline.",
+    path: "/journey",
+  });
   const { data, loading } = useCollection("career");
   return (
     <main className="pt-24 bg-paper" data-testid="journey-page">

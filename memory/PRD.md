@@ -48,6 +48,13 @@ Build a premium, highly creative, editorial personal portfolio for ANJALI SINGH 
 - Journey final (user-confirmed): chronological — AI/ML Intern TCS (Jul–Sep 2022) → Client Servicing Executive (Oct 2023 – Dec 2024) → Project Manager (Dec 2024 – Dec 2025) → Head of Project Management Team (Dec 2025 – Present) → B.Tech → Certifications. CSE/PM descriptions added (editable).
 - Brand redaction: "AdsRole" text blurred inside review screenshots 3, 4, 5 (only visible ones containing it); regenerated from source PNGs with precise blur boxes.
 
+## SEO Setup (2026-09-17)
+- Production domain confirmed via deployer: https://strategy-execution-10.emergent.host (no custom domain attached). All absolute URLs (canonical, og:url, og:image, JSON-LD, sitemap, robots Sitemap) use it exactly.
+- Static head in public/index.html: real title/description/keywords/robots/author, coral favicon data-URI, full OG + Twitter card, ProfilePage/Person JSON-LD (name, alternateName Ashley, jobTitle, email, Noida IN, knowsAbout — no fabricated ratings), real noscript fallback. Scaffold defaults (emergent.sh, "Emergent | Fullstack App") replaced.
+- Per-route SEO via src/hooks/useSEO.js (no new dependency): unique title/description/canonical/og:type per page, incl. dynamic case-study meta; canonical base from site_settings.site_url (editable in admin → Site Settings).
+- public/robots.txt (named AI-crawler groups + Disallow /api/ and /admin + Sitemap line), sitemap.xml (12 routes, lastmod 2026-09-17), llms.txt, og-image.jpg (1200×630 generated brand card).
+- Deploy-time: requires redeploy + "Enable Search Engine Crawling and Optimisation" toggle ON for per-route meta to reach AI crawlers. NOTE: deployment was suspended (negative_credit) at time of setup.
+
 ## Backlog
 - P0: Anjali fills reel titles/descriptions/categories; add LinkedIn/Instagram/resume URLs in Site Settings; review testimonial selection
 - P1: Thumbnail capture/upload for reels; OG meta + favicon polish; sitemap

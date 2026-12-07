@@ -109,4 +109,5 @@ export const SETTINGS_FIELDS = [
   { key: "instagram", label: "Instagram URL (leave empty to hide)", type: "text" },
   { key: "resume_url", label: "Resume URL (leave empty to hide)", type: "text" },
   { key: "footer_note", label: "Footer note", type: "text" },
+  { key: "site_url", label: "Production site URL (used for canonical/OG tags)", type: "text" },
 ];

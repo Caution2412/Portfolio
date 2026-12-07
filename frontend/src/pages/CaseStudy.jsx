@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import useSEO from "../hooks/useSEO";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { api } from "../lib/api";
@@ -30,6 +31,13 @@ export default function CaseStudy() {
   const [all, setAll] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
   const [notFound, setNotFound] = useState(false);
+
+  useSEO({
+    title: cs ? `${cs.title} — Case Study | Anjali Singh` : "Case Study — Anjali Singh",
+    description: cs?.summary || "Marketing and SEO case study with verified before-and-after metrics from Anjali Singh's portfolio.",
+    path: `/work/${slug}`,
+    type: "article",
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);

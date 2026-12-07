@@ -1,4 +1,5 @@
 import React from "react";
+import useSEO from "../hooks/useSEO";
 import { Reveal } from "../components/Reveal";
 import { Annotation } from "../components/decor";
 import { TestimonialCard } from "../sections/TestimonialPreview";
@@ -6,6 +7,11 @@ import { useCollection, useSettings } from "../hooks/useContent";
 import FinalCTA from "../sections/FinalCTA";
 
 export default function Testimonials() {
+  useSEO({
+    title: "Client Testimonials — Anjali Singh",
+    description: "Real client reviews from projects Anjali Singh managed — original screenshots, anonymised for privacy, in the clients' own words.",
+    path: "/testimonials",
+  });
   const { data, loading } = useCollection("testimonials");
   const s = useSettings();
 
