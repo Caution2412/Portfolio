@@ -1,33 +1,50 @@
-# Plan — Move the Portfolio to Anjali's Own Free-Tier Hosting
+# Take anjali-singh.in fully live and self-sufficient
 
-The finished portfolio (site, admin panel, all content) moves off Emergent onto Anjali's own accounts: database on MongoDB Atlas, backend API on Railway, website on Vercel, served at her own domain anjali-singh.in. Total cost stays $0/month; the site visitors see and use remains identical — only the infrastructure underneath changes.
+Finish moving Anjali Singh's portfolio off the Emergent preview and onto her own accounts, then remove the last Emergent dependency (email). The site is a public portfolio with a private admin panel for editing content; it must work end-to-end on her own hosting, at her own domain, with no reliance on Emergent infrastructure.
 
 ## Who it's for
-Anjali Singh, sole owner and admin of the portfolio. Visitors experience no change except the new domain.
+
+- **Anjali** (the owner) — edits content through the admin panel and receives contact-form enquiries in her own inbox.
+- **Visitors and recruiters** — browse the public portfolio at her own domain.
 
 ## Core features and experience
-- The same public site (home, work, case studies, content, about, journey, testimonials, contact) served at anjali-singh.in
-- The same admin panel at /admin with the same login, working across the new hosts
-- The contact form still saves enquiries and emails them to Anjali
-- All existing content and images carry over, including the details Anjali edited herself in the admin panel
-- SEO tags, sitemap and share cards already point at anjali-singh.in and become correct the moment the domain is live
+
+- The public portfolio loads at the custom domain on her own hosting, with all content, images and pages working.
+- The admin panel signs in on her own hosting so she can edit content (which saves to her own database).
+- The contact form saves the enquiry and delivers it to her inbox via her own email service — not Emergent's.
+- Image/file uploads from the admin panel are stored persistently in her own cloud storage so they survive redeploys.
+- The whole stack stays on free tiers.
 
 ## User flow
-Visitor opens anjali-singh.in → website loads from Vercel → data comes from the Railway API → content lives in Atlas. Admin logs in at anjali-singh.in/admin as before. Contact enquiries save to Atlas and email Anjali.
+
+1. A visitor opens the custom domain, browses pages, case studies and testimonials, and submits the contact form.
+2. Anjali opens the admin login, signs in, edits content and uploads images; changes appear on the live site.
+3. Enquiry emails arrive in her own inbox from her own provider.
 
 ## UI/UX feel
-Unchanged. The migration is invisible by design; any visual difference is a bug.
+
+No visual change — the site keeps its existing editorial look and content exactly as it is. This phase is about making the backend reliable and independent, not redesigning.
 
 ## Implementation phases
-- **Phase 1 (built on approval): Backend live on Railway + Atlas.** Anjali completes the secure key card with a Railway account-level token (avatar → Account Settings → Tokens → New Token → workspace scope). The backend is deployed to Railway with all settings (Atlas connection, admin login, email notification, security keys). Checks: the API answers, the database seeds itself with the current site content, admin login works on the new backend, images serve.
-- **Phase 2 (next): Frontend on Vercel + domain.** The website deploys to Vercel (Anjali's token is already saved) pointed at the Railway API. anjali-singh.in is attached; Anjali pastes two DNS records at her registrar (exact values provided). Full live verification: every page, admin, contact form, SEO tags on the real domain.
-- **Phase 3 (later): Hardening.** Cloud image storage so future admin uploads survive redeploys (existing 25+ images are baked in and safe); optional $5/month Railway upgrade to remove free-tier sleeping; refresh the export ZIP.
+
+### Phase 1 (built now) — Go live and self-sufficient
+1. **Verify the database end-to-end** — confirm the now-allowlisted Atlas database connects from her backend, and that real content loads on the public site and in the admin panel. Fix any remaining connection issues.
+2. **Verify the live site end-to-end** — every page at the custom domain, the admin login, and a real test enquiry through the contact form.
+3. **Move email off Emergent** — switch the contact form to her own email provider so it keeps working independently. Needs her email-service credentials (see below).
+4. **Set up cloud image storage** — so admin uploads persist across redeploys instead of living on ephemeral hosting.
+5. **Final check + handoff** — one full pass over the live domain, then a plain summary of what's working and any remaining steps.
+
+### Phase 2 (later, optional)
+- Point the site at a private (non-Emergent) copy of the code/repo she fully controls, and set up redeploys from it.
+
+### Phase 3 (later, optional)
+- Housekeeping and hardening: monitoring/uptime alerts, backups of the database, and cost/sleep-behavior review of the free tiers.
 
 ## Assumptions
-- The secure card will be completed once, with a workspace-scoped Railway account token — this is the only outstanding blocker; everything else is ready
-- $0/month is the goal; free-tier backend sleeping after ~10 idle minutes is accepted (first visit after idle takes up to a minute, then normal)
-- Anjali owns anjali-singh.in and can edit its DNS records at her registrar
-- The Atlas password shared in chat earlier will be rotated in Atlas before use, since chat is not a secure channel
-- Atlas Network Access will be opened to 0.0.0.0/0 (required by Railway's changing addresses); Anjali does this in Atlas → Network Access when prompted during phase 1 if the connection is refused
-- Content as it currently exists (including admin edits) is what gets seeded on the new database
-- The Emergent deployment remains live as a fallback until the new stack passes all checks; nothing is deleted from Emergent
+
+- **Database:** MongoDB Atlas stays the database; its allowlist is already opened (user confirmed), so no managed-database replacement is needed.
+- **Email:** contact-form email moves to the user's own provider. To wire this I will need her email-service details — for example a Gmail address plus an App Password, or an SMTP host/user/password. I'll request these securely at build time, not in chat.
+- **Cloud storage:** I'll wire image uploads to Emergent's object-storage option if available without extra keys, otherwise to a provider the user already has; chosen at build time based on what's simplest at $0.
+- **No redesign:** the site's look and content stay as they are; this phase changes the backend plumbing only.
+- **Emergent preview stays** as a fallback until the live stack passes all checks.
+- **Free tier** is the target, but exact $0 depends on Atlas/Vercel/email-provider free limits; I'll confirm against current terms during the build.

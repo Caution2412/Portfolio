@@ -34,6 +34,22 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ["DB_NAME"]]
 
 app = FastAPI()
+
+
+@app.get("/diag")
+async def diag(request: Request):
+    return {
+        "path": request.url.path,
+        "root_path": request.scope.get("root_path"),
+        "route_paths": sorted({r.path for r in app.routes}),
+    }
+
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
+
 api_router = APIRouter(prefix="/api")
 
 UPLOAD_DIR = ROOT_DIR / "uploads"
@@ -435,7 +451,20 @@ async def download_export(token: str):
 
 
 app.include_router(api_router)
+# Vercel's FastAPI runtime strips the /api prefix before invoking the function,
+# so also expose the same routes WITHOUT the /api prefix for serverless.
+bare_router = APIRouter()
+for route in api_router.routes:
+    bare_router.add_api_route(
+        route.path[len("/api"):] or "/",
+        route.endpoint,
+        methods=list(route.methods),
+        name=route.name,
+        include_in_schema=False,
+    )
+app.include_router(bare_router)
 app.mount("/api/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
+app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads_root")
 
 frontend_url = os.environ.get("FRONTEND_URL", "http://localhost:3000")
 allowed_origins = [o.strip() for o in frontend_url.split(",") if o.strip()] + ["http://localhost:3000"]
