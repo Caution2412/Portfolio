@@ -4,7 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { MaskedLine } from "../components/Reveal";
 import { Tape, Annotation } from "../components/decor";
-import { useSettings } from "../hooks/useContent";
+import { useSettings, asset } from "../hooks/useContent";
 
 export default function Hero() {
   const s = useSettings();
@@ -102,7 +102,7 @@ export default function Hero() {
           >
             <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-3" />
             <img
-              src="/api/uploads/profile.jpg"
+              src={asset("/api/uploads/profile.jpg")}
               alt="Portrait of Anjali Singh"
               className="img-clipped aspect-square w-full object-cover"
               loading="eager"

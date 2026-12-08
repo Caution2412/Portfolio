@@ -55,6 +55,13 @@ Build a premium, highly creative, editorial personal portfolio for ANJALI SINGH 
 - public/robots.txt (named AI-crawler groups + Disallow /api/ and /admin + Sitemap line), sitemap.xml (12 routes, lastmod 2026-09-17), llms.txt, og-image.jpg (1200×630 generated brand card).
 - Deploy-time: requires redeploy + "Enable Search Engine Crawling and Optimisation" toggle ON for per-route meta to reach AI crawlers. NOTE: deployment was suspended (negative_credit) at time of setup.
 
+## Self-Hosting Migration (2026-12-08)
+- Plan changed from Railway to all-Vercel (Railway token never worked — project-scoped/invalid after multiple attempts; Vercel token valid, account caution2412).
+- Backend: Vercel serverless FastAPI at https://anjali-portfolio-api.vercel.app (project anjali-portfolio-api). api/[...path].py catch-all shim; seeding via first-request middleware (serverless-safe, idempotent); trimmed requirements.txt (removed emergentintegrations & build-only tools); auth refactored to Bearer tokens in localStorage (third-party cookie blocking) with cookie fallback.
+- Frontend: https://anjali-singh-portfolio-neon.vercel.app (plain alias taken by her older "futuristic" project). asset() helper prefixes /api/uploads images with backend URL for split hosting.
+- Domains anjali-singh.in + www attached to frontend project. DNS pending with Anjali (Cloudflare): A @ → 76.76.21.21, CNAME www → cname.vercel-dns.com.
+- BLOCKER: Atlas Network Access must allow 0.0.0.0/0 — TLS alert from Vercel and pod until opened. Data/admin/contact spring to life without redeploy once done.
+
 ## Backlog
 - P0: Anjali fills reel titles/descriptions/categories; add LinkedIn/Instagram/resume URLs in Site Settings; review testimonial selection
 - P1: Thumbnail capture/upload for reels; OG meta + favicon polish; sitemap

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Instagram } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { SectionTag, Tape, Annotation, Placeholder } from "../components/decor";
-import { useCollection } from "../hooks/useContent";
+import { useCollection, asset } from "../hooks/useContent";
 
 export function ReelCard({ item, large = false, index = 0 }) {
   return (
@@ -16,8 +16,12 @@ export function ReelCard({ item, large = false, index = 0 }) {
     >
       <div className={`card-paper relative overflow-hidden rounded-2xl ${large ? "p-5 sm:p-6" : "p-4"}`}>
         <Tape className={`-top-2.5 ${index % 2 === 0 ? "left-6 -rotate-6" : "right-6 rotate-6"}`} />
-        <div className={`relative overflow-hidden rounded-xl ${large ? "aspect-[4/5]" : "aspect-[4/3]"} hatch-aqua flex items-center justify-center`}>
-          <Instagram size={large ? 44 : 32} className="text-ink/30 transition-all duration-500 group-hover:scale-125 group-hover:text-coral" aria-hidden="true" />
+        <div className={`relative overflow-hidden rounded-xl ${large ? "aspect-[4/5]" : "aspect-[4/3]"} ${item.thumbnail ? "" : "hatch-aqua flex items-center justify-center"}`}>
+          {item.thumbnail ? (
+            <img src={asset(item.thumbnail)} alt={`${item.title} — reel cover`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          ) : (
+            <Instagram size={large ? 44 : 32} className="text-ink/30 transition-all duration-500 group-hover:scale-125 group-hover:text-coral" aria-hidden="true" />
+          )}
           <span className="absolute bottom-3 right-3 rounded-full bg-ink px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-paper opacity-0 transition-opacity group-hover:opacity-100">
             Watch on Instagram
           </span>

@@ -3,7 +3,7 @@ import useSEO from "../hooks/useSEO";
 import { Reveal } from "../components/Reveal";
 import { Annotation, Tape } from "../components/decor";
 import { AboutCard } from "../sections/AboutPreview";
-import { useCollection, useSettings } from "../hooks/useContent";
+import { useCollection, useSettings, asset } from "../hooks/useContent";
 import FinalCTA from "../sections/FinalCTA";
 import Marquee from "../components/Marquee";
 
@@ -42,7 +42,7 @@ export default function About() {
             <Reveal delay={0.2}>
               <div className="card-paper relative w-60 rotate-2 rounded-2xl p-3 pb-10">
                 <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-2" />
-                <img src="/api/uploads/profile.jpg" alt="Anjali Singh" className="img-clipped aspect-square w-full object-cover" loading="lazy" />
+                <img src={asset("/api/uploads/profile.jpg")} alt="Anjali Singh" className="img-clipped aspect-square w-full object-cover" loading="lazy" />
                 <p className="absolute bottom-2.5 left-0 right-0 text-center font-hand text-xl text-ink/70">{s.location || "Noida, India"}</p>
               </div>
             </Reveal>

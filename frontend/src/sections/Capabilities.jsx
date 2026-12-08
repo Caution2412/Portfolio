@@ -14,7 +14,7 @@ const CAPS = [
   { icon: Palette, title: "Creative Coordination", d: "Somewhere between creative & calendar invites.", tint: "bg-blush/50" },
 ];
 
-const TOOLS = ["Google Analytics", "Google Search Console", "SEMrush & Ubersuggest", "Microsoft Clarity", "Meta Ads Manager", "Google Ads", "WordPress"];
+const TOOLS = ["Google Analytics", "Google Search Console", "SEMrush & Ubersuggest", "Microsoft Clarity", "Meta Ads Manager", "Google Ads", "WordPress", "Screaming Frog", "Klaviyo", "Notion", "Slack", "Canva", "Asana", "Google Workspace"];
 
 export default function Capabilities() {
   return (

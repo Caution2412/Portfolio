@@ -162,8 +162,8 @@ def create_refresh_token(user_id: str) -> str:
 
 
 def set_auth_cookies(response: Response, user_id: str, email: str):
-    response.set_cookie("access_token", create_access_token(user_id, email), httponly=True, secure=True, samesite="lax", max_age=900, path="/")
-    response.set_cookie("refresh_token", create_refresh_token(user_id), httponly=True, secure=True, samesite="lax", max_age=604800, path="/")
+    response.set_cookie("access_token", create_access_token(user_id, email), httponly=True, secure=True, samesite="none", max_age=900, path="/")
+    response.set_cookie("refresh_token", create_refresh_token(user_id), httponly=True, secure=True, samesite="none", max_age=604800, path="/")
 
 
 async def find_user_by_id(uid: str):
@@ -221,8 +221,12 @@ async def login(input: LoginInput, request: Request, response: Response):
         )
         raise HTTPException(status_code=401, detail="Invalid email or password")
     await db.login_attempts.delete_one({"identifier": identifier})
-    set_auth_cookies(response, str(user["_id"]), email)
-    return {"id": str(user["_id"]), "email": email, "name": user.get("name", ""), "role": user.get("role", "admin")}
+    user_id = str(user["_id"])
+    set_auth_cookies(response, user_id, email)
+    return {
+        "id": user_id, "email": email, "name": user.get("name", ""), "role": user.get("role", "admin"),
+        "access_token": create_access_token(user_id, email), "refresh_token": create_refresh_token(user_id),
+    }
 
 
 @api_router.post("/auth/logout")
@@ -237,9 +241,13 @@ async def me(user=Depends(get_current_user)):
     return user
 
 
+class RefreshInput(BaseModel):
+    refresh_token: str | None = None
+
+
 @api_router.post("/auth/refresh")
-async def refresh(request: Request, response: Response):
-    token = request.cookies.get("refresh_token")
+async def refresh(request: Request, response: Response, body: RefreshInput | None = None):
+    token = (body.refresh_token if body and body.refresh_token else None) or request.cookies.get("refresh_token")
     if not token:
         raise HTTPException(status_code=401, detail="No refresh token")
     try:
@@ -251,8 +259,9 @@ async def refresh(request: Request, response: Response):
     user = await find_user_by_id(payload["sub"])
     if not user:
         raise HTTPException(status_code=401, detail="User not found")
-    response.set_cookie("access_token", create_access_token(str(user["_id"]), user["email"]), httponly=True, secure=True, samesite="lax", max_age=900, path="/")
-    return {"status": "refreshed"}
+    new_access = create_access_token(str(user["_id"]), user["email"])
+    response.set_cookie("access_token", new_access, httponly=True, secure=True, samesite="none", max_age=900, path="/")
+    return {"status": "refreshed", "access_token": new_access}
 
 # ---------------- content CMS ----------------
 COLLECTIONS = {
@@ -297,7 +306,10 @@ async def admin_upload(file: UploadFile = File(...), user=Depends(get_current_us
     content = await file.read()
     if len(content) > 8 * 1024 * 1024:
         raise HTTPException(status_code=400, detail="File too large (max 8MB)")
-    (UPLOAD_DIR / name).write_bytes(content)
+    try:
+        (UPLOAD_DIR / name).write_bytes(content)
+    except OSError:
+        raise HTTPException(status_code=503, detail="Image uploads need cloud storage on this host — coming in phase 3")
     return {"url": f"/api/uploads/{name}"}
 
 
@@ -426,9 +438,10 @@ app.include_router(api_router)
 app.mount("/api/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
 
 frontend_url = os.environ.get("FRONTEND_URL", "http://localhost:3000")
+allowed_origins = [o.strip() for o in frontend_url.split(",") if o.strip()] + ["http://localhost:3000"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[frontend_url, "http://localhost:3000"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -470,12 +483,32 @@ async def seed_content():
             logger.info(f"Seeded {coll} ({len(docs)})")
 
 
+_seeded = False
+
+
+@app.middleware("http")
+async def ensure_seeded_middleware(request, call_next):
+    global _seeded
+    if not _seeded:
+        try:
+            await db.users.create_index("email", unique=True)
+            await seed_admin()
+            await seed_content()
+            _seeded = True
+        except Exception as e:
+            logger.error(f"Seed error: {e}")
+    return await call_next(request)
+
+
 @app.on_event("startup")
 async def startup():
-    await db.users.create_index("email", unique=True)
-    await db.login_attempts.create_index("identifier")
-    await seed_admin()
-    await seed_content()
+    try:
+        await db.users.create_index("email", unique=True)
+        await db.login_attempts.create_index("identifier")
+        await seed_admin()
+        await seed_content()
+    except Exception as e:
+        logger.error(f"Startup seed skipped (DB unreachable): {e}")
 
 
 @app.on_event("shutdown")

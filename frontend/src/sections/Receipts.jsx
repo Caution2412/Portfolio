@@ -8,10 +8,10 @@ function AnimatedNumber({ value }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduce = useReducedMotion();
-  const match = String(value).match(/^([+]?)([\d.,]+)(.*)$/);
   const [display, setDisplay] = useState(value);
 
   useEffect(() => {
+    const match = String(value).match(/^([+]?)([\d.,]+)(.*)$/);
     if (!inView || reduce || !match) { setDisplay(value); return; }
     const target = parseFloat(match[2].replace(/,/g, ""));
     if (isNaN(target)) { setDisplay(value); return; }

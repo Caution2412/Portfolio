@@ -4,7 +4,7 @@ import { ArrowUpRight, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger } from "../components/ui/dialog";
 import { Reveal } from "../components/Reveal";
 import { SectionTag, Tape, Annotation } from "../components/decor";
-import { useCollection, useSettings } from "../hooks/useContent";
+import { useCollection, useSettings, asset } from "../hooks/useContent";
 
 export function TestimonialCard({ t, index }) {
   const [open, setOpen] = useState(false);
@@ -20,7 +20,7 @@ export function TestimonialCard({ t, index }) {
           <Tape className={`-top-2.5 ${index % 2 === 0 ? "left-8 -rotate-6" : "right-8 rotate-6"}`} color="rgba(177,229,230,0.7)" />
           {t.image && (
             <img
-              src={t.image}
+              src={asset(t.image)}
               alt={`Original ${t.platform} review screenshot (anonymised)`}
               loading="lazy"
               className="w-full rounded-lg border border-ink/10 object-cover max-h-52 object-top transition-all duration-500 group-hover:max-h-72"
@@ -39,7 +39,7 @@ export function TestimonialCard({ t, index }) {
       </DialogTrigger>
       <DialogContent className="max-w-4xl bg-paper" data-testid={`testimonial-lightbox-${t.id}`}>
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink/50">Original review — identities anonymised</p>
-        {t.image && <img src={t.image} alt={`Original ${t.platform} review (anonymised)`} className="mt-3 w-full rounded-lg border border-ink/10" />}
+        {t.image && <img src={asset(t.image)} alt={`Original ${t.platform} review (anonymised)`} className="mt-3 w-full rounded-lg border border-ink/10" />}
         <blockquote className="mt-4 font-display text-xl font-medium">"{t.quote}"</blockquote>
         <p className="font-mono text-xs uppercase tracking-[0.15em] text-ink/50">{t.platform}{t.date ? ` · ${t.date}` : ""} · {t.project_label}</p>
       </DialogContent>

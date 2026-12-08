@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { SectionTag, Tape, Annotation } from "../components/decor";
-import { useCollection } from "../hooks/useContent";
+import { useCollection, asset } from "../hooks/useContent";
 
 const COLOR_MAP = {
   aqua: "bg-aqualight",
@@ -37,7 +37,7 @@ export default function AboutPreview() {
             <Reveal>
               <div className="relative inline-block">
                 <img
-                  src="/api/uploads/profile.jpg"
+                  src={asset("/api/uploads/profile.jpg")}
                   alt="Anjali Singh"
                   loading="lazy"
                   className="w-44 sm:w-56 rounded-full border-4 border-white shadow-lifted -rotate-3"

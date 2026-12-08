@@ -3,6 +3,7 @@ import useSEO from "../hooks/useSEO";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { api } from "../lib/api";
+import { asset } from "../hooks/useContent";
 import { Reveal } from "../components/Reveal";
 import { Tape, Annotation } from "../components/decor";
 import { TestimonialCard } from "../sections/TestimonialPreview";
@@ -150,7 +151,7 @@ export default function CaseStudy() {
                       className={`card-paper relative rounded-2xl p-3 transition-transform duration-500 hover:scale-[1.02] ${i % 2 === 0 ? "-rotate-1 hover:rotate-0" : "rotate-1 hover:rotate-0"}`}
                     >
                       <Tape className={`-top-2.5 ${i % 2 === 0 ? "left-8 -rotate-6" : "right-8 rotate-6"}`} />
-                      <img src={img.url} alt={img.caption || "Project evidence"} loading="lazy" className="w-full rounded-lg border border-ink/10" />
+                      <img src={asset(img.url)} alt={img.caption || "Project evidence"} loading="lazy" className="w-full rounded-lg border border-ink/10" />
                       {img.caption && <figcaption className="mt-2.5 px-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/50">{img.caption}</figcaption>}
                     </figure>
                   ))}

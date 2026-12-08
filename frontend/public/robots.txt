@@ -23,4 +23,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 
-Sitemap: https://strategy-execution-10.emergent.host/sitemap.xml
+Sitemap: https://anjali-singh.in/sitemap.xml

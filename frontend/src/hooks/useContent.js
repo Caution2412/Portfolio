@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 
+export function asset(path) {
+  if (path && path.startsWith("/")) return `${process.env.REACT_APP_BACKEND_URL}${path}`;
+  return path;
+}
+
 export function useCollection(name) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
